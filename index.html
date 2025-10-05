@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>birkucuksupriz</title>
+<style>
+    body, html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        font-family: 'Arial', sans-serif;
+        background: radial-gradient(circle at top, #2b003f, #0d0014);
+        color: #fff;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: twinkle 3s infinite;
+    }
+    @keyframes twinkle {
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 0.2; }
+    }
+
+    #loginScreen {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+    input {
+        padding: 10px;
+        margin: 10px;
+        border-radius: 5px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+    }
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background-color: #800080;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background-color: #b300b3;
+    }
+
+    #mainContent, #secretSection {
+        display: none;
+        padding: 20px;
+        text-align: center;
+        animation: fadeIn 1s ease-in;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+
+    video {
+        max-width: 90%;
+        border-radius: 10px;
+        margin: 20px 0;
+        box-shadow: 0 0 20px #800080;
+    }
+
+    #notes {
+        background: rgba(128,0,128,0.3);
+        padding: 15px;
+        border-radius: 10px;
+        max-width: 500px;
+        margin: 20px auto;
+        box-shadow: 0 0 10px #b300b3;
+    }
+
+    #secretInput {
+        padding: 8px;
+        border-radius: 5px;
+        border: none;
+        font-size: 16px;
+        outline: none;
+        margin-top: 10px;
+    }
+
+    h1, h2, h3 {
+        transition: 0.3s;
+    }
+    h1:hover, h2:hover, h3:hover {
+        color: #ff99ff;
+        transform: scale(1.05);
+    }
+
+    @media(max-width: 600px){
+        #notes {
+            width: 90%;
+        }
+        input, button {
+            width: 80%;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<div id="loginScreen">
+    <h1>Merhaba guzel insan ??</h1>
+    <p>Kimsin? Sadece benim icin en degerli olan girebilir</p>
+    <input type="password" id="firstPassword" placeholder="Sifreyi gir...">
+    <button onclick="checkFirstPassword()">Giris Yap</button>
+</div>
+
+<div id="mainContent">
+    <h1>Hosgeldin Mehlika <3 ??</h1>
+
+    <!-- NOTLARINI BURAYA YAZ -->
+    <div id="notes" contenteditable="true">
+        <h3>Notlar</h3>
+        <p>Merhaba Mehlika Sultan,
+Nasilsiniz? Umarim her zaman iyi olur, mutlu olursunuz. Omrunuz boyunca da kendiniz gibi iyi insanlara denk gelirsiniz. Bu iyi dileklerim nefes aldigim surece sizinle; unutmayin, seviliyorsunuz ve degerlisiniz.
+Bu nereden cikti simdi? diye dusunebilirsiniz; icimden geldi. Boyle degerli insanlar boyle guzel surprizleri hak eder. Size ozel bir internet sitesi yaptim; bir ani olarak kalsin istedim. Biri benim icin boyle bir hediye yapsa cok sevinirdim, umarim siz de seversiniz. Cok asiri guzel olmadi belki ama idare eder; siz her zaman daha iyisine layiksiniz.
+Site bu kadarla da bitmedi. Asagidaki sifreli kisimda size yazdigim siiri de okumanizi isterim. Pek beceremesem de bir seyler yaptim. Neyse, benden bu kadar.
+Dedigim gibi; seviliyorsunuz ve degerlisiniz. Unutmayin.
+Sevgiler,
+Musab</p>
+    </div>
+
+    <video controls autoplay loop>
+        <source src="video.mp4" type="video/mp4">
+        Tarayýcýnýz video etiketini desteklemiyor.
+    </video>
+
+    <div>
+        <h3>Supriz Bolum</h3>
+        <p>Bir suru guzel renk, senin en sevdigin ne?</p>
+        <input type="password" id="secretInput" placeholder="Sifreyi gir...">
+        <button onclick="checkSecretPassword()">Giris</button>
+    </div>
+
+    <!-- ÞÝÝRÝNÝ BURAYA YAZ -->
+    <div id="secretSection" contenteditable="true">
+        <h2>Benden Degerli insana</h2>
+        <p>"Ayni yolda iki insan bir bedenden iki ruh gibi"..
+
+"Arada daglar olsa da olamaz mi dostluk ve sevgi"..
+
+"Cok sahtelik gordum en gercegi sendin"..
+
+"Bir cok ruya gordum en sevdigim sendin"..
+
+"Derdine ortak, fikrine yoldas, gozunden damlamasin bir yas"..
+
+"Meraketme, burdayim, uzakta olsam da arkandayim"..
+
+"Belki cok iyi saiir degilim ama senin icin hep burdayim"</p>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="welcome_goodbye.mp3" type="audio/mpeg">
+    Tarayýcýnýz audio etiketini desteklemiyor.
+</audio>
+
+<script>
+    const starsDiv = document.getElementById('stars');
+    for(let i=0;i<120;i++){
+        let star = document.createElement('div');
+        star.className = 'star';
+        star.style.width = star.style.height = Math.random()*3 + 1 + 'px';
+        star.style.top = Math.random()*100 + '%';
+        star.style.left = Math.random()*100 + '%';
+        star.style.animationDuration = (Math.random()*3+2) + 's';
+        starsDiv.appendChild(star);
+    }
+
+    function checkFirstPassword(){
+        const val = document.getElementById('firstPassword').value.toLowerCase();
+        if(val === "mehlika"){
+            document.getElementById('loginScreen').style.display = "none";
+            document.getElementById('mainContent').style.display = "block";
+            document.getElementById('bgMusic').play(); // Þifre sonrasý müzik çalýyor
+        } else {
+            alert("Yanlýs sifre! ??");
+        }
+    }
+
+    function checkSecretPassword(){
+        const val = document.getElementById('secretInput').value.toLowerCase();
+        if(val === "mor"){
+            document.getElementById('secretSection').style.display = "block";
+        } else {
+            alert("Yanlýs sifre! ??");
+        }
+    }
+</script>
+
+</body>
+</html>
